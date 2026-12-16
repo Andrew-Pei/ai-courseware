@@ -1,0 +1,31 @@
+{
+  "name": "noai-learning-platform",
+  "version": "2.0.0",
+  "description": "NOAI竞赛学习平台 - 后端服务",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "nodemon server/index.js",
+    "test": "node server/test.js"
+  },
+  "keywords": [
+    "NOAI",
+    "education",
+    "python",
+    "AI"
+  ],
+  "author": "重庆八中NOAI竞赛团队",
+  "license": "MIT",
+  "dependencies": {
+    "bcrypt": "^5.1.1",
+    "cookie-parser": "^1.4.6",
+    "cors": "^2.8.5",
+    "express": "^4.18.2",
+    "jsonwebtoken": "^9.0.2",
+    "sqlite3": "^5.1.6"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.2",
+    "supertest": "^7.2.2"
+  }
+}
