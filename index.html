@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>人工智能课 · 总仓</title>
+<style>
+  :root { --accent: #b07cff; --bg: #0d1117; --panel: #161b22; --line: #262d38; --text: #e6edf3; --muted: #8b949e; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: radial-gradient(900px 500px at 15% -10%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 60%), var(--bg); color: var(--text); font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; min-height: 100vh; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 56px 24px 48px; }
+  header { margin-bottom: 36px; }
+  h1 { margin: 0 0 10px; font-size: 32px; letter-spacing: .5px; }
+  h1 span { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); margin-right: 12px; vertical-align: middle; }
+  .sub { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.7; }
+  .count { display: inline-block; margin-top: 14px; padding: 4px 12px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); font-size: 12px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+  a.card { display: flex; flex-direction: column; gap: 8px; padding: 20px 20px 18px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; text-decoration: none; color: inherit; transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease; }
+  a.card:hover { transform: translateY(-3px); border-color: var(--accent); box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+  .name { font-size: 17px; font-weight: 650; line-height: 1.4; }
+  .name::after { content: " →"; color: var(--accent); opacity: 0; transition: opacity .15s ease; }
+  a.card:hover .name::after { opacity: 1; }
+  .desc { font-size: 13px; color: var(--muted); line-height: 1.65; flex: 1; }
+  .path { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 11px; color: color-mix(in srgb, var(--accent) 75%, #fff); opacity: .85; }
+  footer { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; line-height: 1.8; }
+  footer code { color: var(--text); opacity: .8; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1><span></span>人工智能课 · 总仓</h1>
+    <p class="sub">神经网络互动课件、NOAI / LMCC 备赛平台与 AI 原理小实验</p>
+    <div class="count">共 14 个课件 / 项目</div>
+  </header>
+  <main class="grid">
+    <a class="card" href="./nn-lesson/">
+      <div class="name">认识神经网络</div>
+      <div class="desc">初一科技课/人工智能入门互动课件：从神经元到网络。</div>
+      <div class="path">nn-lesson/</div>
+    </a>
+    <a class="card" href="./neural-network-lesson/">
+      <div class="name">动手造一个神经网络</div>
+      <div class="desc">从一个神经元出发，亲手搭起能认手写数字的网络。</div>
+      <div class="path">neural-network-lesson/</div>
+    </a>
+    <a class="card" href="./noai-study/">
+      <div class="name">NOAI 竞赛学习平台</div>
+      <div class="desc">重庆八中 NOAI 2026 备考学习平台：AI 基础、深度学习应用等模块。</div>
+      <div class="path">noai-study/</div>
+    </a>
+    <a class="card" href="./noai_python/">
+      <div class="name">Python 基础学习 · NOAI 备考版</div>
+      <div class="desc">按 NOAI 竞赛考纲整理的小学/初中 Python 入门学习网站。</div>
+      <div class="path">noai_python/</div>
+    </a>
+    <a class="card" href="./lmcc-study/">
+      <div class="name">LMCC 大模型编程认证学习网站</div>
+      <div class="desc">第一轮理论真题 + 第二轮编程实践（RAG / LoRA）备考。</div>
+      <div class="path">lmcc-study/</div>
+    </a>
+    <a class="card" href="./llm_learning/">
+      <div class="name">大语言模型学习站</div>
+      <div class="desc">面向中学生的大语言模型 AI 启蒙。</div>
+      <div class="path">llm_learning/</div>
+    </a>
+    <a class="card" href="./embedding-learning-app/">
+      <div class="name">词向量探索之旅</div>
+      <div class="desc">分词、词向量与语义空间的交互实验。</div>
+      <div class="path">embedding-learning-app/</div>
+    </a>
+    <a class="card" href="./neural_network_study/">
+      <div class="name">神经网络学习大纲</div>
+      <div class="desc">AI 入门学习路线与知识大纲。</div>
+      <div class="path">neural_network_study/</div>
+    </a>
+    <a class="card" href="./mlp_regression/">
+      <div class="name">MLP 回归可视化实验</div>
+      <div class="desc">调整隐藏层与训练轮次，观察网络拟合曲线。</div>
+      <div class="path">mlp_regression/</div>
+    </a>
+    <a class="card" href="./polynomial_regression/">
+      <div class="name">多项式回归拟合</div>
+      <div class="desc">任意次数多项式回归的交互演示。</div>
+      <div class="path">polynomial_regression/</div>
+    </a>
+    <a class="card" href="./ai_gomoku/">
+      <div class="name">AI 五子棋</div>
+      <div class="desc">Minimax + Alpha-Beta 剪枝的网页五子棋。</div>
+      <div class="path">ai_gomoku/</div>
+    </a>
+    <a class="card" href="./game_tree_construction/">
+      <div class="name">井字棋博弈树构建</div>
+      <div class="desc">可视化构建博弈树的课堂教学工具。</div>
+      <div class="path">game_tree_construction/</div>
+    </a>
+    <a class="card" href="./tictactoe_challenge/">
+      <div class="name">井字棋段位挑战</div>
+      <div class="desc">逐级挑战不同难度 AI，理解决策过程与算法复杂度。</div>
+      <div class="path">tictactoe_challenge/</div>
+    </a>
+    <a class="card" href="./playground-zh/">
+      <div class="name">Deep playground 中文版</div>
+      <div class="desc">交互式神经网络可视化（基于 TensorFlow Playground 的中文 fork）。</div>
+      <div class="path">playground-zh/</div>
+    </a>
+  </main>
+  <footer>
+    各子目录保持原仓库结构，可单独双击其中的 <code>index.html</code> 离线使用。<br>
+    本站为 GitHub Pages 单站点，子路径即原仓库地址；各原仓库继续保留历史版本。
+  </footer>
+</div>
+</body>
+</html>
