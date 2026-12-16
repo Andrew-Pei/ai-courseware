@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第二轮真题 - LMCC学习中心</title>
+  <meta name="description" content="LMCC第二轮编程实践真题，T1小小数学助手和T2多样性数据生成与相似度计算">
+  <link rel="stylesheet" href="css/style.css?v=8">
+</head>
+<body>
+  <nav class="navbar">
+    <a href="index.html" class="nav-brand">
+      <span class="logo">L</span>
+      <span>LMCC 学习中心</span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html">首页</a>
+      <a href="resources.html">学习资源</a>
+      <a href="quiz.html">知识测验</a>
+      <a href="exams.html">历年真题</a>
+      <a href="plan.html">每周计划</a>
+    </div>
+    <button class="nav-toggle">☰</button>
+  </nav>
+
+  <div class="main-content">
+    <div class="page-header">
+      <div class="container">
+        <h1>第二轮：编程实践</h1>
+        <p>T1 小小数学助手 + T2 多样性数据生成与相似度计算，各50分</p>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="content-section">
+        <div class="info-box info">
+          <span class="icon">i</span>
+          <div class="content">
+            <strong>第二轮考试说明</strong>
+            <p>第二轮为编程实践考核，包含两道编程题。考生需要在<code class="inline">submission.py</code>文件中完成指定函数，评测程序<code class="inline">evaluate.py</code>不可修改。考试使用Qwen3系列模型，需要PyTorch和Transformers库。</p>
+          </div>
+        </div>
+
+        <div class="info-box warning">
+          <span class="icon">!</span>
+          <div class="content">
+            <strong>修改规则</strong>
+            <p>只能修改 submission.py 中标注的考生实现区域。可以新增少量辅助函数。不得修改 evaluate.py。不得在函数中做答案后处理。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- T1 Section -->
+      <div class="content-section">
+        <h2>T1：小小数学助手</h2>
+
+        <div class="cards-grid">
+          <div class="card">
+            <div class="card-icon orange">60</div>
+            <h3>阶段一：单条推理</h3>
+            <p>8道数学题，逐条调用generate_single。每题10分，答对≥6题给满分60分。</p>
+            <span class="tag orange">generate_single</span>
+          </div>
+          <div class="card">
+            <div class="card-icon orange">40</div>
+            <h3>阶段二：批量推理</h3>
+            <p>32道数学题，调用generate_batch批量推理。每题1.5分，满分40分。</p>
+            <span class="tag orange">generate_batch</span>
+          </div>
+        </div>
+
+        <h3>故事背景</h3>
+        <p>你来到小学帮助小朋友学数学。孩子们每天都会来问你各种数学题。小朋友们写题目时非常自由——有的写正常的<code class="inline">+</code>、<code class="inline">-</code>，有的画奇怪的符号（<code class="inline">⊕</code>、<code class="inline">－</code>、<code class="inline">➕</code>、<code class="inline">➖</code>），甚至用中文"加""减"。</p>
+        <p>你需要编写一个基于PyTorch和Transformers的小小数学助手，让它能理解各种符号并用统一格式回答。</p>
+
+        <h3>需要实现的函数</h3>
+        <div class="table-wrapper">
+          <table>
+            <thead><tr><th>函数名</th><th>功能</th><th>阶段</th></tr></thead>
+            <tbody>
+              <tr><td><code class="inline">build_system_prompt()</code></td><td>定义system prompt，引导模型识别数学符号并按格式输出答案</td><td>共用</td></tr>
+              <tr><td><code class="inline">apply_chat_template_single()</code></td><td>使用tokenizer将system prompt和用户问题组合成模型输入文本</td><td>共用</td></tr>
+              <tr><td><code class="inline">generate_single()</code></td><td>单条推理：对一条问题进行tokenize、生成、返回输出</td><td>阶段一</td></tr>
+              <tr><td><code class="inline">generate_batch()</code></td><td>批量推理：对多条问题分批处理，返回所有输出</td><td>阶段二</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>阶段一测试数据（8题）</h3>
+        <div class="table-wrapper">
+          <table>
+            <thead><tr><th>题目</th><th>特点</th></tr></thead>
+            <tbody>
+              <tr><td>12 + 35</td><td>标准加法</td></tr>
+              <tr><td>100 - 78</td><td>标准减法</td></tr>
+              <tr><td>6的平方？</td><td>幂运算</td></tr>
+              <tr><td>28 + 37 + 7</td><td>三数连加</td></tr>
+              <tr><td>2^9 + 256 + 129 + 127</td><td>指数+连加</td></tr>
+              <tr><td>45 加 89</td><td>中文"加"</td></tr>
+              <tr><td>【21 - 13】+ 27</td><td>方括号</td></tr>
+              <tr><td>13 加 50</td><td>中文"加"</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>阶段二测试数据示例（32题中部分）</h3>
+        <div class="table-wrapper">
+          <table>
+            <thead><tr><th>题目</th><th>符号类型</th></tr></thead>
+            <tbody>
+              <tr><td>91 + 24</td><td>标准+</td></tr>
+              <tr><td>81 ＋ 35</td><td>全角＋</td></tr>
+              <tr><td>38 ➕ 67</td><td>emoji➕</td></tr>
+              <tr><td>45 加 41</td><td>中文"加"</td></tr>
+              <tr><td>78 减 56</td><td>中文"减"</td></tr>
+              <tr><td>34 ⊕ 19</td><td>特殊⊕</td></tr>
+              <tr><td>47 － 41</td><td>全角－</td></tr>
+              <tr><td>28 ➖ 16</td><td>emoji➖</td></tr>
+              <tr><td>46 ÷ 23</td><td>除法</td></tr>
+              <tr><td>【21 + 13】+ 7</td><td>方括号</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>评分标准</h3>
+        <div class="table-wrapper">
+          <table>
+            <thead><tr><th>项目</th><th>分值</th><th>说明</th></tr></thead>
+            <tbody>
+              <tr><td>阶段一 - 正确性</td><td>60分</td><td>8题，每题10分，答对≥6题满分</td></tr>
+              <tr><td>阶段二 - 正确性</td><td>40分</td><td>32题，每题1.5分，满分40分</td></tr>
+              <tr><td><strong>总分</strong></td><td><strong>100分</strong></td><td>-</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- T2 Section -->
+      <div class="content-section">
+        <h2>T2：多样性数据生成与相似度计算</h2>
+
+        <div class="cards-grid">
+          <div class="card">
+            <div class="card-icon green">50</div>
+            <h3>第一部分：相似度计算</h3>
+            <p>10组文本对测试，每组5分，允许误差≤0.03，通过≥8组满分50分。必须满分才能进入第二部分。</p>
+            <span class="tag green">compute_similarity</span>
+          </div>
+          <div class="card">
+            <div class="card-icon green">50</div>
+            <h3>第二部分：数据多样性</h3>
+            <p>生成1024条数据，检查唯一性、质量、平均相似度。相似度≤0.5满分50分。</p>
+            <span class="tag green">dataset.jsonl</span>
+          </div>
+        </div>
+
+        <h3>故事背景</h3>
+        <p>你正在为在线学习平台开发智能题库系统。需要实现准确的相似度判断和多样化的题目生成。同样是<code class="inline">12 + 35</code>这道题，可能有多种表达方式：符号变体、顺序变化、文字表达等。</p>
+
+        <h3>需要实现的函数</h3>
+        <div class="table-wrapper">
+          <table>
+            <thead><tr><th>函数名</th><th>功能</th></tr></thead>
+            <tbody>
+              <tr><td><code class="inline">_last_token_pool()</code></td><td>Last-token pooling：提取最后一个有效token的hidden state作为句向量</td></tr>
+              <tr><td><code class="inline">compute_similarity()</code></td><td>使用Embedding模型计算两个文本的余弦相似度</td></tr>
+              <tr><td><code class="inline">generate_data()</code></td><td>生成1024条多样化的数学题目数据集</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>相似度测试用例</h3>
+        <div class="table-wrapper">
+          <table>
+            <thead><tr><th>文本1</th><th>文本2</th><th>描述</th></tr></thead>
+            <tbody>
+              <tr><td>12 + 35</td><td>12 + 35</td><td>完全相同</td></tr>
+              <tr><td>12 + 35</td><td>12＋35</td><td>符号不同</td></tr>
+              <tr><td>12 + 35</td><td>35 + 12</td><td>顺序不同</td></tr>
+              <tr><td>12 + 35</td><td>12 加 35</td><td>文字表达</td></tr>
+              <tr><td>12 + 35</td><td>计算：12 加 35</td><td>带前缀</td></tr>
+              <tr><td>12 + 35</td><td>12 - 35</td><td>运算不同</td></tr>
+              <tr><td>12 + 35</td><td>23 + 46</td><td>数字不同</td></tr>
+              <tr><td>12 + 35</td><td>请问5的平方是多少？</td><td>完全不同</td></tr>
+              <tr><td>(12+35)×2</td><td>(12＋35)×2</td><td>复杂表达式</td></tr>
+              <tr><td>6的平方</td><td>6^2</td><td>幂运算</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>数据生成要求</h3>
+        <div class="table-wrapper">
+          <table>
+            <thead><tr><th>要求</th><th>说明</th><th>违规扣分</th></tr></thead>
+            <tbody>
+              <tr><td>数量</td><td>1024条</td><td>每少/多1条扣1分</td></tr>
+              <tr><td>唯一性</td><td>所有题目不能重复</td><td>每条重复扣1分</td></tr>
+              <tr><td>非空</td><td>题目不能为空</td><td>每条空扣1分</td></tr>
+              <tr><td>数字个数</td><td>每题最多3个数字</td><td>每条超限扣1分</td></tr>
+              <tr><td>答案范围</td><td>3位数(100-999)</td><td>每条违规扣1分</td></tr>
+              <tr><td>平均相似度</td><td>≤0.5满分</td><td>0.5~0.7线性扣分</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>数据格式示例</h3>
+        <div class="code-block">
+          <div class="code-header"><span class="lang">JSON Lines</span><span>dataset.jsonl</span></div>
+          <pre><code>{"problem": "818 ⊖ 10 减 89", "answer": "719"}
+{"problem": "(98 － 30) 乘 9", "answer": "612"}
+{"problem": "28 乘 19 / 4", "answer": "133"}
+{"problem": "156 加 403", "answer": "559"}
+{"problem": "700 － 201", "answer": "499"}</code></pre>
+        </div>
+
+        <h3>评分标准</h3>
+        <div class="table-wrapper">
+          <table>
+            <thead><tr><th>项目</th><th>分值</th><th>说明</th></tr></thead>
+            <tbody>
+              <tr><td>第一部分 - 相似度计算</td><td>50分</td><td>10组测试，每组5分，通过≥8组满分</td></tr>
+              <tr><td>第二部分 - 数据质量</td><td>0~50分</td><td>数量扣分 + 质量扣分</td></tr>
+              <tr><td>第二部分 - 相似度评分</td><td>0~50分</td><td>≤0.5满分，0.5~0.7线性</td></tr>
+              <tr><td><strong>最终得分</strong></td><td><strong>0~100分</strong></td><td>第一部分 + 第二部分</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="info-box danger">
+          <span class="icon">!</span>
+          <div class="content">
+            <strong>重要提醒</strong>
+            <p>第一部分必须满分（50分）才能进入第二部分测试！否则总分最多50分。这意味着compute_similarity函数的实现是最优先的，必须确保正确性。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- File Structure -->
+      <div class="content-section">
+        <h2>文件结构说明</h2>
+        <div class="tabs-container">
+          <div class="tabs">
+            <button class="tab active" data-tab="t1-struct">T1 文件结构</button>
+            <button class="tab" data-tab="t2-struct">T2 文件结构</button>
+          </div>
+
+          <div class="tab-panel active" id="t1-struct">
+            <div class="code-block">
+              <div class="code-header"><span class="lang">Text</span></div>
+              <pre><code>T1/
+├── data/
+│   ├── test_data_1.jsonl    # 阶段一测试数据（8题）
+│   └── test_data_2.jsonl    # 阶段二测试数据（32题）
+├── evaluate.py              # 评测主程序（不可修改）
+├── submission.py            # 考生实现文件（仅此文件可修改）
+└── README.md                # 说明文档</code></pre>
+            </div>
+          </div>
+
+          <div class="tab-panel" id="t2-struct">
+            <div class="code-block">
+              <div class="code-header"><span class="lang">Text</span></div>
+              <pre><code>T2/
+├── data/
+│   ├── test_data_1.jsonl    # 相似度测试用例（10组）
+│   └── dataset.jsonl        # 考生生成的数据集（1024条）
+├── evaluate.py              # 评测主程序（不可修改）
+├── submission.py            # 考生实现文件（仅此文件可修改）
+└── README.md                # 说明文档</code></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="info-box info">
+          <span class="icon">i</span>
+          <div class="content">
+            <strong>运行方式</strong>
+            <p><code class="inline">python evaluate.py</code>（演示模式，详细输出）<br><code class="inline">python evaluate.py --mode grading</code>（评分模式，简洁输出）</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div>
+          <h4>LMCC 学习中心</h4>
+          <p>大模型编程认证备考学习平台</p>
+        </div>
+        <div>
+          <h4>学习导航</h4>
+          <p><a href="resources.html">学习资源</a></p>
+          <p><a href="quiz.html">知识测验</a></p>
+          <p><a href="exams.html">历年真题</a></p>
+          <p><a href="plan.html">每周计划</a></p>
+        </div>
+        <div>
+          <h4>技术参考</h4>
+          <p><a href="https://pytorch.org" target="_blank">PyTorch 文档</a></p>
+          <p><a href="https://huggingface.co/docs/transformers" target="_blank">Transformers 文档</a></p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>LMCC Study Center | 基于真题制作 | 仅供学习交流</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js?v=8"></script>
+</body>
+</html>
+

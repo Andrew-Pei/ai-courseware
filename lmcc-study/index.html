@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LMCC 大模型编程认证 - 学习中心</title>
+  <meta name="description" content="LMCC大模型编程认证备考学习网站，从Python基础到第二轮编程实践，系统备考">
+  <link rel="stylesheet" href="css/style.css?v=8">
+  <style>
+    .countdown-banner {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(255,255,255,0.15);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.25);
+      padding: 1rem 2.5rem;
+      border-radius: 999px;
+      margin-bottom: 2rem;
+    }
+    .countdown-banner .cd-num {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: #fbbf24;
+      line-height: 1;
+    }
+    .countdown-banner .cd-unit {
+      font-size: 1rem;
+      color: rgba(255,255,255,0.8);
+      font-weight: 500;
+    }
+    .countdown-banner .cd-sep {
+      color: rgba(255,255,255,0.3);
+      margin: 0 0.5rem;
+    }
+    .countdown-banner .cd-date {
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.6);
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <a href="index.html" class="nav-brand">
+      <span class="logo">L</span>
+      <span>LMCC 学习中心</span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html">首页</a>
+      <a href="resources.html">学习资源</a>
+      <a href="quiz.html">知识测验</a>
+      <a href="exams.html">历年真题</a>
+      <a href="plan.html">每周计划</a>
+    </div>
+    <button class="nav-toggle">☰</button>
+  </nav>
+
+  <div class="main-content">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-content">
+          <h1>LMCC 大模型编程认证</h1>
+          <p class="subtitle">从Python基础到第二轮编程实践，系统备考至10月17日</p>
+
+          <!-- Countdown -->
+          <div class="countdown-banner">
+            <span class="cd-num" id="countdown-number">29</span>
+            <span class="cd-unit">天</span>
+            <span class="cd-sep">|</span>
+            <span class="cd-date">距2026年10月17日第二轮考试</span>
+          </div>
+
+          <div class="hero-cta">
+            <a href="resources.html" class="btn btn-primary">开始学习</a>
+            <a href="plan.html" class="btn btn-outline">查看备考计划</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Four Modules -->
+    <section>
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow">网站模块</div>
+          <h2>三大学习模块</h2>
+          <p>按学习路径组织，从基础知识到真题演练</p>
+        </div>
+        <div class="cards-grid">
+          <div class="card">
+            <div class="card-icon blue">1</div>
+            <h3>学习资源</h3>
+            <p>按主题划分：Python基础、PyTorch基础、Transformer基础、提示词工程。每个主题配有官方文档链接和推荐讲解视频。</p>
+            <div>
+              <span class="tag blue">Python</span>
+              <span class="tag orange">PyTorch</span>
+              <span class="tag purple">Transformer</span>
+              <span class="tag green">Prompt</span>
+            </div>
+            <a href="resources.html" class="card-link">进入学习</a>
+          </div>
+
+          <div class="card">
+            <div class="card-icon green">2</div>
+            <h3>知识测验</h3>
+            <p>针对学习资源中的每个模块设置题目，从题库中随机抽取检验学习成果。每道题即时反馈答案与详细解析。</p>
+            <div>
+              <span class="tag green">随机抽题</span>
+              <span class="tag green">即时反馈</span>
+            </div>
+            <a href="quiz.html" class="card-link">开始测验</a>
+          </div>
+
+          <div class="card">
+            <div class="card-icon orange">3</div>
+            <h3>历年真题</h3>
+            <p>LMCC认证第一轮（青少年组）和第二轮（T1数学助手+T2相似度计算）完整真题解析，每题附答案和详解。</p>
+            <div>
+              <span class="tag orange">第一轮 30题</span>
+              <span class="tag orange">第二轮详解</span>
+            </div>
+            <a href="exams.html" class="card-link">查看真题</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Exam Structure -->
+    <section id="exam-structure" style="background: var(--gradient-card);">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow">考试概览</div>
+          <h2>LMCC认证考试结构</h2>
+        </div>
+        <div class="cards-grid">
+          <div class="card text-center">
+            <h3 style="font-size: 2.5rem; color: var(--primary); margin-bottom: 0.5rem;">100<span style="font-size: 1rem; color: var(--text-secondary);">分</span></h3>
+            <p>第一轮认证<br>单选题20题×3分 + 程序题10题×4分</p>
+          </div>
+          <div class="card text-center">
+            <h3 style="font-size: 2.5rem; color: var(--accent); margin-bottom: 0.5rem;">100<span style="font-size: 1rem; color: var(--text-secondary);">分</span></h3>
+            <p>第二轮认证<br>T1 + T2 各50分</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div>
+          <h4>LMCC 学习中心</h4>
+          <p>大模型编程认证备考学习平台，帮助同学们系统掌握大语言模型核心技能。</p>
+          <p>本网站基于LMCC认证真题制作，仅供学习交流使用。</p>
+        </div>
+        <div>
+          <h4>学习导航</h4>
+          <p><a href="resources.html">学习资源</a></p>
+          <p><a href="quiz.html">知识测验</a></p>
+          <p><a href="exams.html">历年真题</a></p>
+          <p><a href="plan.html">每周计划</a></p>
+        </div>
+        <div>
+          <h4>技术参考</h4>
+          <p><a href="https://docs.python.org/3/" target="_blank">Python 文档</a></p>
+          <p><a href="https://pytorch.org" target="_blank">PyTorch 文档</a></p>
+          <p><a href="https://huggingface.co/docs/transformers" target="_blank">Transformers 文档</a></p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>LMCC Study Center | 基于真题制作 | 仅供学习交流</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js?v=8"></script>
+  <script>
+    (function() {
+      var examDate = new Date('2026-10-17T00:00:00+08:00');
+      var now = new Date();
+      var diff = Math.ceil((examDate - now) / (1000 * 60 * 60 * 24));
+      var numEl = document.getElementById('countdown-number');
+      var subEl = document.getElementById('countdown-sub');
+      if (numEl) {
+        if (diff > 0) {
+          numEl.textContent = diff;
+          if (subEl) subEl.textContent = '天 | 2026年10月17日';
+        } else if (diff === 0) {
+          numEl.textContent = '今天！';
+          if (subEl) subEl.textContent = '考试日到了，加油！';
+        } else {
+          numEl.textContent = '已结束';
+          if (subEl) subEl.textContent = '考试已结束';
+        }
+      }
+    })();
+  </script>
+</body>
+</html>
+
+
